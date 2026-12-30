@@ -37,46 +37,7 @@
 :root {
   --radius: 0.75rem;
 
-  /* Vibrant & Modern dark — based on AS Classes logo */
-  --background: oklch(0.18 0.04 250);
-  --foreground: oklch(0.98 0.005 240);
-
-  --card: oklch(0.22 0.045 250);
-  --card-foreground: oklch(0.98 0.005 240);
-
-  --popover: oklch(0.22 0.045 250);
-  --popover-foreground: oklch(0.98 0.005 240);
-
-  --primary: oklch(0.72 0.16 220);          /* vibrant blue #3B82F6-ish */
-  --primary-foreground: oklch(0.15 0.04 250);
-
-  --accent: oklch(0.82 0.14 200);            /* bright cyan #06B6D4 */
-  --accent-foreground: oklch(0.15 0.04 250);
-
-  --secondary: oklch(0.28 0.05 250);
-  --secondary-foreground: oklch(0.96 0.01 240);
-
-  --muted: oklch(0.26 0.04 250);
-  --muted-foreground: oklch(0.72 0.03 240);
-
-  --destructive: oklch(0.68 0.22 25);
-  --destructive-foreground: oklch(0.98 0.005 240);
-
-  --border: oklch(0.32 0.05 250);
-  --input: oklch(0.28 0.05 250);
-  --ring: oklch(0.72 0.16 220);
-
-  /* Brand effects */
-  --gradient-hero: linear-gradient(135deg, oklch(0.72 0.16 220) 0%, oklch(0.82 0.14 200) 100%);
-  --gradient-radial: radial-gradient(ellipse at top, oklch(0.30 0.10 220 / 0.6), transparent 70%);
-  --shadow-glow: 0 10px 40px -10px oklch(0.72 0.16 220 / 0.55);
-  --shadow-elegant: 0 20px 60px -20px oklch(0.10 0.05 250 / 0.8);
-
-  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Premium Light Theme */
-.light {
+  /* Light Theme — based on AS Classes logo */
   --background: oklch(0.98 0.005 240);
   --foreground: oklch(0.15 0.04 250);
 
@@ -86,10 +47,10 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.04 250);
 
-  --primary: oklch(0.58 0.18 240);          /* slightly darker vibrant blue for contrast */
+  --primary: oklch(0.58 0.18 240);
   --primary-foreground: oklch(0.98 0.005 240);
 
-  --accent: oklch(0.55 0.15 200);            /* slightly darker cyan for contrast */
+  --accent: oklch(0.55 0.15 200);
   --accent-foreground: oklch(0.98 0.005 240);
 
   --secondary: oklch(0.94 0.01 240);
@@ -105,11 +66,13 @@
   --input: oklch(0.94 0.01 240);
   --ring: oklch(0.58 0.18 240);
 
-  /* Brand effects updates for light mode */
+  /* Brand effects */
   --gradient-hero: linear-gradient(135deg, oklch(0.58 0.18 240) 0%, oklch(0.55 0.15 200) 100%);
   --gradient-radial: radial-gradient(ellipse at top, oklch(0.58 0.18 240 / 0.12), transparent 70%);
   --shadow-glow: 0 10px 40px -10px oklch(0.58 0.18 240 / 0.22);
   --shadow-elegant: 0 20px 60px -20px oklch(0.15 0.04 250 / 0.12);
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @layer base {
@@ -121,6 +84,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);

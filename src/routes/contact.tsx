@@ -5,7 +5,6 @@ import { Mail, MapPin, Phone, Send, ExternalLink, Star } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -38,36 +37,35 @@ function ContactPage() {
     }
     setLoading(true);
     
-    // Honeypot check
     const website = (fd.get("website") as string) || "";
-    if (website && website.length > 0) {
+
+    try {
+      const res = await fetch("/api/public/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: parsed.data.name,
+          email: parsed.data.email,
+          phone: parsed.data.phone || "",
+          course_interest: parsed.data.course_interest || "",
+          message: parsed.data.message,
+          website,
+        }),
+      });
+
+      setLoading(false);
+      if (!res.ok) {
+        const text = await res.text();
+        toast.error(text || "Could not submit your enquiry. Please try again.");
+        return;
+      }
+
       toast.success("Thanks! We'll get back to you within 24 hours.");
       (e.target as HTMLFormElement).reset();
+    } catch {
       setLoading(false);
-      return;
+      toast.error("Network error. Please call us directly or try again.");
     }
-
-    if (!isSupabaseConfigured()) {
-      toast.error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.");
-      setLoading(false);
-      return;
-    }
-
-    const { error } = await supabase.from("enquiries").insert({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      phone: parsed.data.phone || null,
-      course_interest: parsed.data.course_interest || null,
-      message: parsed.data.message,
-    });
-
-    setLoading(false);
-    if (error) {
-      toast.error(error.message);
-      return;
-    }
-    toast.success("Thanks! We'll get back to you within 24 hours.");
-    (e.target as HTMLFormElement).reset();
   };
 
 
@@ -83,10 +81,10 @@ function ContactPage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-3">
-          <div className="space-y-4 md:col-span-1">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-8 lg:mt-12 lg:grid-cols-3">
+          <div className="space-y-4 lg:col-span-1">
             {[
-              { icon: Mail, label: "Email", value: <a href="mailto:ankursinghal0333@gmail.com" className="hover:text-accent transition-smooth">ankursinghal0333@gmail.com</a> },
+              { icon: Mail, label: "Email", value: <a href="mailto:ankursinghal0333@gmail.com" className="break-all hover:text-accent transition-smooth">ankursinghal0333@gmail.com</a> },
               { icon: Phone, label: "Phone 1", value: <a href="tel:+917014853551" className="hover:text-accent transition-smooth">+91 7014853551</a> },
               { icon: Phone, label: "Phone 2", value: <a href="tel:+918239276617" className="hover:text-accent transition-smooth">+91 8239276617</a> },
               { 
@@ -110,7 +108,7 @@ function ContactPage() {
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-hero">
                     <c.icon className="h-5 w-5 text-primary-foreground" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs text-muted-foreground">{c.label}</div>
                     <div className="text-sm font-medium mt-0.5">{c.value}</div>
                   </div>
@@ -145,7 +143,7 @@ function ContactPage() {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-border bg-card p-6 md:col-span-2">
+          <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-border bg-card p-5 sm:p-6 lg:col-span-2">
             <div className="grid gap-4 md:grid-cols-2">
               <Field name="name" label="Full name" required />
               <Field name="email" label="Email" type="email" required />

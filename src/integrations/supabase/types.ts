@@ -82,24 +82,30 @@ export type Database = {
       }
       profiles: {
         Row: {
+          class_level: string | null
           created_at: string
           full_name: string | null
           id: string
           phone: string | null
+          target_exams: string[] | null
           updated_at: string
         }
         Insert: {
+          class_level?: string | null
           created_at?: string
           full_name?: string | null
           id: string
           phone?: string | null
+          target_exams?: string[] | null
           updated_at?: string
         }
         Update: {
+          class_level?: string | null
           created_at?: string
           full_name?: string | null
           id?: string
           phone?: string | null
+          target_exams?: string[] | null
           updated_at?: string
         }
         Relationships: []

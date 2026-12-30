@@ -62,13 +62,13 @@ export function ChatBot() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label="Open chat"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-hero text-primary-foreground shadow-glow transition-smooth hover:scale-105"
+        className="fixed bottom-20 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-hero text-primary-foreground shadow-glow transition-smooth hover:scale-105 md:bottom-6 md:right-6 md:h-14 md:w-14"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 flex h-[32rem] w-[22rem] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-elegant">
+        <div className="fixed bottom-36 right-4 z-50 flex h-[28rem] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-elegant md:bottom-24 md:right-6 md:h-[32rem] md:max-w-[calc(100vw-3rem)]">
           <div className="flex items-center gap-3 border-b border-border bg-gradient-hero px-4 py-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-background/20">
               <GraduationCap className="h-5 w-5 text-primary-foreground" />

@@ -36,7 +36,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -111,18 +111,26 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `
-          (function() {
-            try {
-              const theme = localStorage.getItem('theme') || 'dark';
-              if (theme === 'light') {
-                document.documentElement.classList.add('light');
-              } else {
-                document.documentElement.classList.remove('light');
-              }
-            } catch (e) {}
-          })();
-        ` }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "EducationalOrganization",
+              name: "AS Classes",
+              url: "https://asclasses.com",
+              email: "ankursinghal0333@gmail.com",
+              telephone: "+91-7014853551",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "8, Vivek Vihar, Near Bank of India, Jagatpura",
+                addressLocality: "Jaipur",
+                addressRegion: "Rajasthan",
+                addressCountry: "IN",
+              },
+            }),
+          }}
+        />
         <HeadContent />
       </head>
       <body>

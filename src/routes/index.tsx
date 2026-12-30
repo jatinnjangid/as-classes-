@@ -49,6 +49,56 @@ const FALLBACK_FEATURED_COURSES: Course[] = [
     duration: "8 months",
     price: 5999,
   },
+  {
+    id: "featured-4",
+    title: "Biology Brilliance",
+    subject: "Biology",
+    description: "NEET-focused biology with diagrams, mnemonics and chapter-wise tests.",
+    level: "Class 11-12",
+    duration: "8 months",
+    price: 5999,
+  },
+  {
+    id: "featured-5",
+    title: "Coding for Kids",
+    subject: "Computer Science",
+    description: "Fun introduction to coding through games, animations and small projects.",
+    level: "Class 5-8",
+    duration: "3 months",
+    price: 2999,
+  },
+  {
+    id: "featured-6",
+    title: "English Fluency",
+    subject: "English",
+    description: "Speaking, writing and grammar — built for confidence in school and beyond.",
+    level: "Class 6-10",
+    duration: "4 months",
+    price: 3499,
+  },
+];
+
+const FAQS = [
+  {
+    q: "Which classes and subjects do you cover?",
+    a: "We offer coaching for Classes 5 to 12 across Mathematics, Physics, Chemistry, Biology, English, and Coding for Kids, including foundation support for JEE and NEET.",
+  },
+  {
+    q: "Can I attend a demo class before enrolling?",
+    a: "Yes. You can book a free demo class through the Contact page or by calling/WhatsApping us at +91 7014853551.",
+  },
+  {
+    q: "Where is AS Classes located?",
+    a: "Our campus is at 8, Vivek Vihar, Near Bank of India, Jagatpura, Jaipur.",
+  },
+  {
+    q: "How do students get help with doubts?",
+    a: "Students get regular doubt-clearing sessions, weekly tests, and personal mentorship from Ankur Singhal and our faculty.",
+  },
+  {
+    q: "How can I check fees and batch timings?",
+    a: "Course fees are listed on our Courses page (starting from ₹2,999). Reach out via the Contact form, phone, or WhatsApp for current batch timings.",
+  },
 ];
 
 function Home() {
@@ -59,7 +109,7 @@ function Home() {
       const { data, error } = await supabase
         .from("courses")
         .select("id, title, subject, description, level, duration, price")
-        .limit(3);
+        .limit(6);
       if (error) throw error;
       return data as Course[];
     },
@@ -71,12 +121,12 @@ function Home() {
     <SiteLayout>
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-radial">
-        <div className="container mx-auto grid items-center gap-12 px-4 py-20 md:grid-cols-2 md:py-28">
+        <div className="container mx-auto grid items-center gap-10 px-4 py-12 md:grid-cols-2 md:gap-12 md:py-20 lg:py-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
               <Sparkles className="h-3.5 w-3.5" /> Coaching in Jagatpura, Jaipur
             </span>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-tight md:text-6xl">
+            <h1 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-6xl">
               AS Classes <span className="text-gradient">By Ankur Singhal</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg text-muted-foreground">
@@ -170,7 +220,7 @@ function Home() {
             View all →
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredCourses.map((c) => (
             <div key={c.id} className="group rounded-2xl border border-border bg-card p-6 transition-smooth hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow">
               <div className="text-xs font-semibold uppercase tracking-wider text-accent">{c.subject}</div>
@@ -200,6 +250,30 @@ function Home() {
               <h3 className="font-display text-lg font-bold">{f.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{f.desc}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQS */}
+      <section className="container mx-auto max-w-3xl px-4 py-12">
+        <div className="mb-8 text-center">
+          <h2 className="font-display text-3xl font-bold">Frequently Asked Questions</h2>
+          <p className="mt-2 text-muted-foreground text-sm">
+            Quick answers for students and parents.
+          </p>
+        </div>
+        <div className="space-y-3">
+          {FAQS.map((item) => (
+            <details
+              key={item.q}
+              className="group rounded-2xl border border-border bg-card px-6 py-4"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-foreground">
+                <span>{item.q}</span>
+                <span className="ml-4 text-accent transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+            </details>
           ))}
         </div>
       </section>
