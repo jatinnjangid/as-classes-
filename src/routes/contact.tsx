@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, MapPin, Phone, Send, ExternalLink, Star } from "lucide-react";
+import { Mail, MapPin, Phone, Send, ExternalLink, Star, CheckCircle2, Loader2 } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -26,6 +26,7 @@ const schema = z.object({
 
 function ContactPage() {
   const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -60,6 +61,7 @@ function ContactPage() {
         return;
       }
 
+      setSent(true);
       toast.success("Thanks! We'll get back to you within 24 hours.");
       (e.target as HTMLFormElement).reset();
     } catch {
@@ -143,35 +145,71 @@ function ContactPage() {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-border bg-card p-5 sm:p-6 lg:col-span-2">
-            <div className="grid gap-4 md:grid-cols-2">
-              <Field name="name" label="Full name" required />
-              <Field name="email" label="Email" type="email" required />
-              <Field name="phone" label="Phone (optional)" />
-              <Field name="course_interest" label="Course of interest" placeholder="e.g. Physics" />
-            </div>
-            <div>
-              <label className="mb-1 block text-sm font-medium">Message</label>
-              <textarea
-                name="message"
-                required
-                rows={5}
-                className="w-full rounded-lg border border-border bg-input px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
-                placeholder="How can we help you?"
-              />
-            </div>
-            {/* Honeypot — hidden from users, bots fill all fields */}
-            <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="hidden"
-            />
-            <Button type="submit" disabled={loading} className="bg-gradient-hero text-primary-foreground shadow-glow cursor-pointer">
-              <Send className="mr-2 h-4 w-4" /> {loading ? "Sending..." : "Send message"}
-            </Button>
+          <form onSubmit={onSubmit} className="space-y-5 self-start lg:col-span-2 lg:pt-1">
+            {sent ? (
+              <div className="rounded-2xl border border-accent/30 bg-accent/5 p-8 text-center animate-in fade-in zoom-in-95 duration-300">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-hero text-primary-foreground shadow-glow">
+                  <CheckCircle2 className="h-7 w-7" />
+                </div>
+                <h3 className="mt-4 font-display text-xl font-bold text-foreground">Message Sent!</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  Thank you for reaching out to AS Classes. Our team will contact you within 24 hours.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setSent(false)}
+                  className="mt-5 rounded-xl bg-white transition-smooth active:scale-[0.98]"
+                >
+                  Send another message
+                </Button>
+              </div>
+            ) : (
+              <>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field name="name" label="Full name" required />
+                  <Field name="email" label="Email" type="email" required />
+                  <Field name="phone" label="Phone (optional)" />
+                  <Field name="course_interest" label="Course of interest" placeholder="e.g. Physics" />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium">
+                    Message<span className="ml-1 text-destructive">*</span>
+                  </label>
+                  <textarea
+                    name="message"
+                    required
+                    rows={4}
+                    className="w-full resize-none rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition-smooth focus:border-primary focus:ring-2 focus:ring-ring/30"
+                    placeholder="How can we help you?"
+                  />
+                </div>
+                {/* Honeypot — hidden from users, bots fill all fields */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full sm:w-auto rounded-xl px-6 py-2.5 bg-gradient-hero text-primary-foreground shadow-glow transition-smooth hover:opacity-95 active:scale-[0.98] cursor-pointer"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-4 w-4" /> Send message
+                    </>
+                  )}
+                </Button>
+              </>
+            )}
           </form>
         </div>
       </section>
@@ -182,7 +220,7 @@ function ContactPage() {
 function Field(props: { name: string; label: string; type?: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium">
+      <label className="mb-1.5 block text-sm font-medium">
         {props.label}
         {props.required && <span className="ml-1 text-destructive">*</span>}
       </label>
@@ -191,7 +229,7 @@ function Field(props: { name: string; label: string; type?: string; required?: b
         type={props.type ?? "text"}
         required={props.required}
         placeholder={props.placeholder}
-        className="w-full rounded-lg border border-border bg-input px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+        className="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition-smooth focus:border-primary focus:ring-2 focus:ring-ring/30"
       />
     </div>
   );

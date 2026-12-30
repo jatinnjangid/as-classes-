@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Loader2, CheckCircle2 } from "lucide-react";
 import { z } from "zod";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
@@ -33,6 +33,7 @@ function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">(initialMode === "signup" ? "signup" : "signin");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialMode === "signup") {
@@ -105,6 +106,7 @@ function AuthPage() {
         toast.error(error.message);
         return;
       }
+      setStatusMessage("Password reset link sent! Check your email inbox.");
       toast.success("Password reset link sent! Check your email inbox.");
       setMode("signin");
       return;
@@ -161,6 +163,12 @@ function AuthPage() {
         </p>
 
         <form onSubmit={onSubmit} className="mt-8 w-full space-y-4">
+          {statusMessage && (
+            <div className="flex items-center gap-2 rounded-xl border border-accent/30 bg-accent/10 px-3.5 py-2.5 text-sm text-foreground animate-in fade-in duration-300">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
+              <span>{statusMessage}</span>
+            </div>
+          )}
           {mode === "signup" && (
             <div>
               <label className="mb-1.5 block text-sm font-medium">Full name</label>
@@ -204,14 +212,22 @@ function AuthPage() {
               </div>
             </div>
           )}
-          <Button type="submit" disabled={loading} className="w-full rounded-xl py-2.5 bg-gradient-hero text-primary-foreground shadow-glow">
-            {loading
-              ? "Please wait..."
-              : mode === "signin"
-                ? "Sign in"
-                : mode === "signup"
-                  ? "Create account"
-                  : "Send reset link"}
+          <Button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl py-2.5 bg-gradient-hero text-primary-foreground shadow-glow transition-smooth hover:opacity-95 active:scale-[0.98]"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait...
+              </>
+            ) : mode === "signin" ? (
+              "Sign in"
+            ) : mode === "signup" ? (
+              "Create account"
+            ) : (
+              "Send reset link"
+            )}
           </Button>
 
           {mode !== "forgot" && (
@@ -227,7 +243,7 @@ function AuthPage() {
                 variant="outline"
                 disabled={loading}
                 onClick={signInWithGoogle}
-                className="w-full rounded-xl py-2.5 bg-white border-border shadow-sm hover:bg-secondary/60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full rounded-xl py-2.5 bg-white border-border shadow-sm hover:bg-secondary/60 transition-smooth active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <svg className="h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
                   <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
