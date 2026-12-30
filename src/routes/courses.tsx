@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, Clock, GraduationCap } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 
 export const Route = createFileRoute("/courses")({
@@ -21,11 +21,75 @@ type Course = {
   level: string; duration: string; price: number; features: string[];
 };
 
+const FALLBACK_COURSES: Course[] = [
+  {
+    id: "fallback-maths",
+    title: "Mathematics Mastery",
+    subject: "Mathematics",
+    description: "Build rock-solid foundations in algebra, geometry, calculus and problem solving.",
+    level: "Class 9-12",
+    duration: "6 months",
+    price: 4999,
+    features: ["Live classes", "Weekly tests", "Doubt clearing", "PDF notes"],
+  },
+  {
+    id: "fallback-physics",
+    title: "Physics Powerhouse",
+    subject: "Physics",
+    description: "Conceptual physics with real-world experiments and JEE/NEET-style problem sets.",
+    level: "Class 11-12",
+    duration: "8 months",
+    price: 6499,
+    features: ["Lab demos", "Mock tests", "Recorded lectures", "One-on-one mentor"],
+  },
+  {
+    id: "fallback-chemistry",
+    title: "Chemistry Champion",
+    subject: "Chemistry",
+    description: "Master organic, inorganic and physical chemistry the smart way.",
+    level: "Class 11-12",
+    duration: "8 months",
+    price: 5999,
+    features: ["Reaction maps", "Practice sheets", "Live doubt classes"],
+  },
+  {
+    id: "fallback-biology",
+    title: "Biology Brilliance",
+    subject: "Biology",
+    description: "NEET-focused biology with diagrams, mnemonics and chapter-wise tests.",
+    level: "Class 11-12",
+    duration: "8 months",
+    price: 5999,
+    features: ["NCERT deep-dive", "Weekly quizzes", "Mock NEET"],
+  },
+  {
+    id: "fallback-coding",
+    title: "Coding for Kids",
+    subject: "Computer Science",
+    description: "Fun introduction to coding through games, animations and small projects.",
+    level: "Class 5-8",
+    duration: "3 months",
+    price: 2999,
+    features: ["Scratch & Python", "Project portfolio", "Live mentors"],
+  },
+  {
+    id: "fallback-english",
+    title: "English Fluency",
+    subject: "English",
+    description: "Speaking, writing and grammar — built for confidence in school and beyond.",
+    level: "Class 6-10",
+    duration: "4 months",
+    price: 3499,
+    features: ["Speaking practice", "Essay reviews", "Vocabulary drills"],
+  },
+];
+
 function CoursesPage() {
-  const [selectedTab, setSelectedTab] = useState<"all" | "5-9" | "11" | "12" | "competitive">("all");
+  const [selectedTab, setSelectedTab] = useState<"all" | "5-9" | "10" | "11" | "12" | "competitive">("all");
 
   const { data, isLoading } = useQuery({
     queryKey: ["courses-all"],
+    enabled: isSupabaseConfigured(),
     queryFn: async () => {
       const { data, error } = await supabase.from("courses").select("*").order("price");
       if (error) throw error;
@@ -49,6 +113,13 @@ function CoursesPage() {
         levelLower.includes("6-10")
       );
     }
+    if (selectedTab === "10") {
+      return (
+        levelLower.includes("10") ||
+        levelLower.includes("9-12") ||
+        levelLower.includes("6-10")
+      );
+    }
     if (selectedTab === "11") {
       return levelLower.includes("11");
     }
@@ -66,7 +137,8 @@ function CoursesPage() {
     return true;
   };
 
-  const filteredCourses = (data ?? []).filter(matchesTab);
+  const allCourses = data && data.length > 0 ? data : FALLBACK_COURSES;
+  const filteredCourses = allCourses.filter(matchesTab);
 
   return (
     <SiteLayout>
@@ -85,6 +157,7 @@ function CoursesPage() {
           {[
             { id: "all", label: "All Programs" },
             { id: "5-9", label: "Classes 5 to 9" },
+            { id: "10", label: "Class 10" },
             { id: "11", label: "Class 11" },
             { id: "12", label: "Class 12" },
             { id: "competitive", label: "Competitive (JEE/NEET/CUET/NDA)" },

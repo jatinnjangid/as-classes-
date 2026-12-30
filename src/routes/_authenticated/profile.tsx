@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { User, Mail, Shield, Save, Key, Award } from "lucide-react";
 
@@ -26,6 +26,7 @@ function ProfilePage() {
   const [newPassword, setNewPassword] = useState("");
 
   useEffect(() => {
+    if (!isSupabaseConfigured()) return;
     supabase.auth.getUser().then(async ({ data }) => {
       if (data.user) {
         setUser(data.user);

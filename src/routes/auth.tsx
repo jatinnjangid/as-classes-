@@ -3,11 +3,14 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import logoAsset from "@/assets/as-classes-logo.png";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { mode?: "signin" | "signup" } => ({
+    mode: search.mode === "signup" ? "signup" : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Sign in — AS Classes" },
@@ -25,16 +28,28 @@ const schema = z.object({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const { mode: initialMode } = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup">(initialMode === "signup" ? "signup" : "signin");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (initialMode === "signup") {
+      setMode("signup");
+    }
+  }, [initialMode]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: "/dashboard" });
     });
   }, [navigate]);
 
   const signInWithGoogle = async () => {
+    if (!isSupabaseConfigured()) {
+      toast.error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.");
+      return;
+    }
     setLoading(true);
     const redirectTo = `${window.location.origin}/auth/callback`;
     const { data, error } = await supabase.auth.signInWithOAuth({
@@ -70,6 +85,10 @@ function AuthPage() {
     const parsed = schema.safeParse(Object.fromEntries(fd));
     if (!parsed.success) {
       toast.error(parsed.error.issues[0].message);
+      return;
+    }
+    if (!isSupabaseConfigured()) {
+      toast.error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.");
       return;
     }
     setLoading(true);

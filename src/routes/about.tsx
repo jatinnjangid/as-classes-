@@ -6,8 +6,8 @@ import heroImage from "@/assets/as classes.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — AS Classes" },
-      { name: "description", content: "AS Classes is on a mission to make world-class learning accessible to every student in India." },
+      { title: "About — AS Classes, Jagatpura, Jaipur" },
+      { name: "description", content: "Meet Ankur Singhal and learn about AS Classes — focused coaching in Jagatpura, Jaipur for Classes 5–12." },
     ],
   }),
   component: AboutPage,
@@ -17,7 +17,7 @@ const VALUES = [
   { icon: Heart, title: "Student first", desc: "Every decision starts with how it helps the student grow." },
   { icon: Target, title: "Outcome-driven", desc: "We measure success by your results, not our marketing." },
   { icon: Users, title: "Community", desc: "Learning together with mentors and peers who care." },
-  { icon: Award, title: "Excellence", desc: "Top-quality content, taught by India's best teachers." },
+  { icon: Award, title: "Clarity", desc: "Structured lessons focused on strong fundamentals and regular practice." },
 ];
 
 function AboutPage() {
@@ -89,9 +89,9 @@ function AboutPage() {
 
         <div className="mt-20 grid gap-10 rounded-3xl border border-border bg-card p-10 md:grid-cols-3">
           {[
-            { value: "1,000+", label: "Top board scores" },
-            { value: "15+", label: "Expert mentors" },
-            { value: "98%", label: "Satisfaction rate" },
+            { value: "5–12", label: "Classes covered" },
+            { value: "Weekly", label: "Tests & feedback" },
+            { value: "Jaipur", label: "Jagatpura campus" },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className="font-display text-4xl font-bold text-gradient">{s.value}</div>

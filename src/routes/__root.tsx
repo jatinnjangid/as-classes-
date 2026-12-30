@@ -69,26 +69,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AS Classes" },
+      { title: "AS Classes — Coaching in Jagatpura, Jaipur" },
       {
         name: "description",
         content:
-          "AS Classes offers live online courses in Maths, Science, English and Coding for classes 5–12 with expert mentors, weekly tests and doubt clearing.",
+          "AS Classes in Jagatpura, Jaipur offers coaching in Maths, Science, English and Coding for Classes 5–12 with mentorship, weekly tests and doubt clearing.",
       },
-      { property: "og:title", content: "AS Classes" },
+      { property: "og:title", content: "AS Classes — Coaching in Jagatpura, Jaipur" },
       {
         property: "og:description",
         content:
-          "Live online classes, doubt clearing and weekly tests for school and competitive exams.",
+          "Coaching in Jagatpura, Jaipur for Classes 5–12 in Maths, Science, English and Coding with weekly tests and doubt clearing.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AS Classes" },
-      { name: "description", content: "Ascend Academy Hub is a full-stack educational website for AS classes, featuring a logo, navigation, and chatbot." },
-      { property: "og:description", content: "Ascend Academy Hub is a full-stack educational website for AS classes, featuring a logo, navigation, and chatbot." },
-      { name: "twitter:description", content: "Ascend Academy Hub is a full-stack educational website for AS classes, featuring a logo, navigation, and chatbot." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/09f744e8-0eb3-41f6-8472-a19d21017ab4/id-preview-3377eec4--fe4fcf0c-e3e7-42fc-bfe7-a8d45d0b3d5a.lovable.app-1781101306740.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/09f744e8-0eb3-41f6-8472-a19d21017ab4/id-preview-3377eec4--fe4fcf0c-e3e7-42fc-bfe7-a8d45d0b3d5a.lovable.app-1781101306740.png" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "AS Classes — Coaching in Jagatpura, Jaipur" },
+      {
+        name: "twitter:description",
+        content:
+          "Coaching in Jagatpura, Jaipur for Classes 5–12 in Maths, Science, English and Coding with weekly tests and doubt clearing.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

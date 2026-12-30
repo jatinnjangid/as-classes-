@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -75,11 +75,12 @@ function Dashboard() {
       }
       return data;
     },
-    enabled: !!user,
+    enabled: !!user && isSupabaseConfigured(),
   });
 
   const { data: courses } = useQuery({
     queryKey: ["dashboard-courses"],
+    enabled: isSupabaseConfigured(),
     queryFn: async () => {
       const { data } = await supabase.from("courses").select("id,title,subject,duration,level,price").limit(3);
       return data ?? [];
@@ -88,6 +89,7 @@ function Dashboard() {
 
   const { data: enquiries, isLoading: loadingEnquiries } = useQuery({
     queryKey: ["dashboard-enquiries"],
+    enabled: isSupabaseConfigured(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("enquiries")

@@ -35,9 +35,24 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-semibold">Contact</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-accent" /> ankursinghal0333@gmail.com</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent" /> +91 7014853551</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent" /> +91 8239276617</li>
+            <li className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-accent" />
+              <a href="mailto:ankursinghal0333@gmail.com" className="hover:underline hover:text-foreground transition-smooth">
+                ankursinghal0333@gmail.com
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="h-4 w-4 text-accent" />
+              <a href="tel:+917014853551" className="hover:underline hover:text-foreground transition-smooth">
+                +91 7014853551
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="h-4 w-4 text-accent" />
+              <a href="tel:+918239276617" className="hover:underline hover:text-foreground transition-smooth">
+                +91 8239276617
+              </a>
+            </li>
             <li className="flex items-start gap-2">
               <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
               <a 
@@ -55,7 +70,7 @@ export function Footer() {
       <div className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground space-y-1">
         <p>© {new Date().getFullYear()} AS Classes. All rights reserved.</p>
         <p className="text-muted-foreground/70">
-          Created by <span className="text-accent font-semibold">Jatin Jangid</span>. For any queries, <Link to="/contact" className="hover:text-accent hover:underline transition-smooth">contact me</Link>.
+          Created by <span className="text-accent font-semibold">Jatin Jangid</span>.
         </p>
       </div>
     </footer>

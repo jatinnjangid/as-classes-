@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, LogOut, User as UserIcon, LayoutDashboard, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/as-classes-logo.png";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import {
   DropdownMenu,
@@ -28,14 +28,16 @@ export function Navbar() {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
+    // Detect initial theme
+    const activeTheme = document.documentElement.classList.contains("light") ? "light" : "dark";
+    setTheme(activeTheme);
+
+    if (!isSupabaseConfigured()) return;
+
     supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null);
     });
-
-    // Detect initial theme
-    const activeTheme = document.documentElement.classList.contains("light") ? "light" : "dark";
-    setTheme(activeTheme);
 
     return () => sub.subscription.unsubscribe();
   }, []);

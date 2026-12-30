@@ -3,14 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Sparkles, Users, BookOpen, Trophy, CheckCircle2 } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 import heroImage from "@/assets/as classes.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AS Classes — Live online coaching for school & competitive exams" },
-      { name: "description", content: "Join AS Classes for live online courses in Maths, Science, English and Coding. Expert mentors, weekly tests, doubt clearing — all in one place." },
+      { title: "AS Classes — Coaching in Jagatpura, Jaipur" },
+      { name: "description", content: "Join AS Classes in Jagatpura, Jaipur for Classes 5–12 coaching in Maths, Science, English and Coding with weekly tests and doubt clearing." },
     ],
   }),
   component: Home,
@@ -21,9 +21,40 @@ type Course = {
   level: string; duration: string; price: number;
 };
 
+const FALLBACK_FEATURED_COURSES: Course[] = [
+  {
+    id: "featured-1",
+    title: "Mathematics Mastery",
+    subject: "Mathematics",
+    description: "Build rock-solid foundations in algebra, geometry, calculus and problem solving.",
+    level: "Class 9-12",
+    duration: "6 months",
+    price: 4999,
+  },
+  {
+    id: "featured-2",
+    title: "Physics Powerhouse",
+    subject: "Physics",
+    description: "Conceptual physics with real-world experiments and JEE/NEET-style problem sets.",
+    level: "Class 11-12",
+    duration: "8 months",
+    price: 6499,
+  },
+  {
+    id: "featured-3",
+    title: "Chemistry Champion",
+    subject: "Chemistry",
+    description: "Master organic, inorganic and physical chemistry the smart way.",
+    level: "Class 11-12",
+    duration: "8 months",
+    price: 5999,
+  },
+];
+
 function Home() {
   const { data: courses } = useQuery({
     queryKey: ["courses-featured"],
+    enabled: isSupabaseConfigured(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("courses")
@@ -34,6 +65,8 @@ function Home() {
     },
   });
 
+  const featuredCourses = courses && courses.length > 0 ? courses : FALLBACK_FEATURED_COURSES;
+
   return (
     <SiteLayout>
       {/* HERO */}
@@ -41,13 +74,13 @@ function Home() {
         <div className="container mx-auto grid items-center gap-12 px-4 py-20 md:grid-cols-2 md:py-28">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-              <Sparkles className="h-3.5 w-3.5" /> Aiming for excellence...
+              <Sparkles className="h-3.5 w-3.5" /> Coaching in Jagatpura, Jaipur
             </span>
             <h1 className="mt-5 font-display text-4xl font-bold leading-tight md:text-6xl">
               AS Classes <span className="text-gradient">By Ankur Singhal</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-              Empowering students to dream big, aim high, and achieve academic excellence. Experience premium quality coaching with personalized mentorship.
+              Focused coaching for Classes 5–12 in Jagatpura, Jaipur. Build strong fundamentals in Maths, Science, English and Coding with personalized mentorship.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/courses">
@@ -60,9 +93,9 @@ function Home() {
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" /> 1,000+ top scores</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" /> Expert mentorship</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" /> Aiming for excellence</div>
+              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" /> Classes 5–12</div>
+              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" /> Personal mentorship</div>
+              <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" /> Weekly tests & doubts</div>
             </div>
           </div>
           <div className="relative">
@@ -78,61 +111,45 @@ function Home() {
         </div>
       </section>
 
-      {/* ACHIEVERS & CELEBRATION */}
+      {/* APPROACH */}
       <section className="container mx-auto px-4 py-16">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-bold md:text-4xl">
-            Celebrating <span className="text-gradient">Student Success</span>
+            How We <span className="text-gradient">Teach</span>
           </h2>
           <p className="mt-3 text-muted-foreground">
-            We celebrate the accomplishments of our hard-working students and dedicated mentors. Together, we turn ambition into reality.
+            Structured guidance, concept clarity, and regular feedback to help every student improve steadily.
           </p>
         </div>
-        <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-2 shadow-elegant">
-              <img
-                src={heroImage}
-                alt="AS Classes Success Celebration with Ankur Singhal and students"
-                width={1024}
-                height={683}
-                className="w-full rounded-2xl object-cover"
-              />
-              <div className="absolute top-6 left-6 rounded-full bg-background/80 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur-md">
-                🏆 Success Felicitation Ceremony
-              </div>
-            </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="rounded-2xl border border-border bg-card p-6 transition-smooth hover:border-accent/40">
+            <h3 className="font-display text-lg font-bold text-accent">Strong Fundamentals</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              We focus on clear concepts first so students can solve board and competitive exam questions with confidence.
+            </p>
           </div>
-          <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-card p-6 transition-smooth hover:border-accent/40">
-              <h3 className="font-display text-lg font-bold text-accent">"Dream Big & Aim High"</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                We inspire students to push their boundaries, build strong fundamentals, and target outstanding ranks in board exams and competition.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-6 transition-smooth hover:border-accent/40">
-              <h3 className="font-display text-lg font-bold text-accent">"Focus On Your Dream"</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Through customized guidance, structured weekly tests, and one-on-one doubt clarification sessions with Ankur Singhal and our team, we keep students aligned.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-6 transition-smooth hover:border-accent/40">
-              <h3 className="font-display text-lg font-bold text-accent">"You Can Do It"</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Building confidence is our priority. By simplifying complex concepts in Maths and Science, we make learning active, engaging, and highly successful.
-              </p>
-            </div>
+          <div className="rounded-2xl border border-border bg-card p-6 transition-smooth hover:border-accent/40">
+            <h3 className="font-display text-lg font-bold text-accent">Weekly Tests & Feedback</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Regular tests, one-on-one doubt clarification sessions with Ankur Singhal and our team, and steady progress checks.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-6 transition-smooth hover:border-accent/40">
+            <h3 className="font-display text-lg font-bold text-accent">Personal Mentorship</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              We keep learning active and approachable so students feel supported asking questions and staying consistent.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* STATS */}
+      {/* HIGHLIGHTS */}
       <section className="container mx-auto grid grid-cols-2 gap-4 px-4 md:grid-cols-4">
         {[
-          { icon: Users, label: "Students", value: "10K+" },
-          { icon: BookOpen, label: "Courses", value: "25+" },
-          { icon: Trophy, label: "Top scorers", value: "500+" },
-          { icon: Sparkles, label: "Avg rating", value: "4.9" },
+          { icon: Users, label: "Classes covered", value: "5–12" },
+          { icon: BookOpen, label: "Subjects", value: "6" },
+          { icon: Trophy, label: "Weekly tests", value: "Yes" },
+          { icon: Sparkles, label: "Demo class", value: "Free" },
         ].map((s) => (
           <div key={s.label} className="rounded-2xl border border-border bg-card p-5 text-center">
             <s.icon className="mx-auto h-6 w-6 text-accent" />
@@ -147,14 +164,14 @@ function Home() {
         <div className="mb-10 flex items-end justify-between">
           <div>
             <h2 className="font-display text-3xl font-bold md:text-4xl">Featured Courses</h2>
-            <p className="mt-2 text-muted-foreground">Hand-picked programs taught by our top mentors.</p>
+            <p className="mt-2 text-muted-foreground">Hand-picked programs for school and competitive exams.</p>
           </div>
           <Link to="/courses" className="hidden text-sm font-medium text-accent hover:underline md:inline">
             View all →
           </Link>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
-          {(courses ?? []).map((c) => (
+          {featuredCourses.map((c) => (
             <div key={c.id} className="group rounded-2xl border border-border bg-card p-6 transition-smooth hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow">
               <div className="text-xs font-semibold uppercase tracking-wider text-accent">{c.subject}</div>
               <h3 className="mt-2 font-display text-xl font-bold">{c.title}</h3>
@@ -195,7 +212,7 @@ function Home() {
           </h2>
           <p className="mt-3 text-primary-foreground/90">Sign up free and book your first demo class today.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/auth">
+            <Link to="/auth" search={{ mode: "signup" }}>
               <Button size="lg" variant="secondary">Create free account</Button>
             </Link>
             <Link to="/contact">

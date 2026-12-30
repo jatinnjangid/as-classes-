@@ -5,7 +5,7 @@ import { Mail, MapPin, Phone, Send, ExternalLink, Star } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -43,6 +43,12 @@ function ContactPage() {
     if (website && website.length > 0) {
       toast.success("Thanks! We'll get back to you within 24 hours.");
       (e.target as HTMLFormElement).reset();
+      setLoading(false);
+      return;
+    }
+
+    if (!isSupabaseConfigured()) {
+      toast.error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.");
       setLoading(false);
       return;
     }
