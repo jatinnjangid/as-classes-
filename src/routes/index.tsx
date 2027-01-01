@@ -9,9 +9,15 @@ import heroImage from "@/assets/as classes.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AS Classes — Coaching in Jagatpura, Jaipur" },
-      { name: "description", content: "Join AS Classes in Jagatpura, Jaipur for Classes 5–12 coaching in Maths, Science, English and Coding with weekly tests and doubt clearing." },
+      { title: "AS Classes — Coaching in Jagatpura, Jaipur (Classes 5–12)" },
+      {
+        name: "description",
+        content:
+          "Join AS Classes by Ankur Singhal in Jagatpura, Jaipur for Classes 5–12 coaching in Maths, Physics, Chemistry, Biology, English and Coding with weekly tests and doubt clearing.",
+      },
+      { property: "og:url", content: "https://asclasses.com/" },
     ],
+    links: [{ rel: "canonical", href: "https://asclasses.com/" }],
   }),
   component: Home,
 });
@@ -255,6 +261,23 @@ function Home() {
       </section>
 
       {/* FAQS */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: item.a,
+              },
+            })),
+          }),
+        }}
+      />
       <section className="container mx-auto max-w-3xl px-4 py-12">
         <div className="mb-8 text-center">
           <h2 className="font-display text-3xl font-bold">Frequently Asked Questions</h2>

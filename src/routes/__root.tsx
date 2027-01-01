@@ -73,8 +73,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "AS Classes in Jagatpura, Jaipur offers coaching in Maths, Science, English and Coding for Classes 5–12 with mentorship, weekly tests and doubt clearing.",
+          "AS Classes by Ankur Singhal in Jagatpura, Jaipur offers coaching in Maths, Physics, Chemistry, Biology, English and Coding for Classes 5–12 with weekly tests and doubt clearing.",
       },
+      { name: "robots", content: "index, follow" },
+      { name: "geo.region", content: "IN-RJ" },
+      { name: "geo.placename", content: "Jagatpura, Jaipur" },
+      { name: "author", content: "AS Classes" },
+      { property: "og:site_name", content: "AS Classes" },
+      { property: "og:locale", content: "en_IN" },
       { property: "og:title", content: "AS Classes — Coaching in Jagatpura, Jaipur" },
       {
         property: "og:description",
@@ -116,11 +122,35 @@ function RootShell({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "EducationalOrganization",
+              "@type": ["EducationalOrganization", "LocalBusiness"],
               name: "AS Classes",
+              alternateName: "AS Classes By Ankur Singhal",
               url: "https://asclasses.com",
+              description:
+                "Coaching institute in Jagatpura, Jaipur offering Classes 5–12 courses in Mathematics, Physics, Chemistry, Biology, English, and Coding for Kids with weekly tests and doubt clearing.",
+              founder: {
+                "@type": "Person",
+                name: "Ankur Singhal",
+                jobTitle: "Founder & Director",
+              },
               email: "ankursinghal0333@gmail.com",
               telephone: "+91-7014853551",
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  telephone: "+91-7014853551",
+                  contactType: "admissions",
+                  areaServed: "IN",
+                  availableLanguage: ["English", "Hindi"],
+                },
+                {
+                  "@type": "ContactPoint",
+                  telephone: "+91-8239276617",
+                  contactType: "customer support",
+                  areaServed: "IN",
+                  availableLanguage: ["English", "Hindi"],
+                },
+              ],
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "8, Vivek Vihar, Near Bank of India, Jagatpura",
@@ -128,6 +158,21 @@ function RootShell({ children }: { children: ReactNode }) {
                 addressRegion: "Rajasthan",
                 addressCountry: "IN",
               },
+              areaServed: {
+                "@type": "City",
+                name: "Jaipur",
+              },
+              hasMap: "https://maps.app.goo.gl/G69eqi71KHqjrbU87",
+              knowsAbout: [
+                "Mathematics",
+                "Physics",
+                "Chemistry",
+                "Biology",
+                "English",
+                "Coding for Kids",
+                "JEE Foundation",
+                "NEET Foundation",
+              ],
             }),
           }}
         />

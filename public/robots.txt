@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: /sitemap.xml
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /api/
+
+Sitemap: https://asclasses.com/sitemap.xml

@@ -9,9 +9,16 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact AS Classes" },
-      { name: "description", content: "Get in touch with AS Classes — we'd love to help you find the right course." },
+      { title: "Contact & Free Demo — AS Classes Jagatpura, Jaipur" },
+      {
+        name: "description",
+        content:
+          "Contact AS Classes at 8, Vivek Vihar, Near Bank of India, Jagatpura, Jaipur. Call +91 7014853551 or send an enquiry to book a free demo class.",
+      },
+      { property: "og:title", content: "Contact & Free Demo — AS Classes Jagatpura, Jaipur" },
+      { property: "og:url", content: "https://asclasses.com/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://asclasses.com/contact" }],
   }),
   component: ContactPage,
 });

@@ -6,9 +6,16 @@ import heroImage from "@/assets/as classes.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — AS Classes, Jagatpura, Jaipur" },
-      { name: "description", content: "Meet Ankur Singhal and learn about AS Classes — focused coaching in Jagatpura, Jaipur for Classes 5–12." },
+      { title: "About AS Classes — Ankur Singhal, Jagatpura, Jaipur" },
+      {
+        name: "description",
+        content:
+          "Meet Ankur Singhal, founder of AS Classes in Jagatpura, Jaipur. Focused coaching for Classes 5–12 with clear concepts, weekly tests, and personal mentorship.",
+      },
+      { property: "og:title", content: "About AS Classes — Ankur Singhal, Jagatpura, Jaipur" },
+      { property: "og:url", content: "https://asclasses.com/about" },
     ],
+    links: [{ rel: "canonical", href: "https://asclasses.com/about" }],
   }),
   component: AboutPage,
 });

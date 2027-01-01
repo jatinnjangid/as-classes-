@@ -9,9 +9,21 @@ import { useState } from "react";
 export const Route = createFileRoute("/courses")({
   head: () => ({
     meta: [
-      { title: "All Courses — AS Classes" },
-      { name: "description", content: "Browse all AS Classes courses across Maths, Physics, Chemistry, Biology, English and Coding." },
+      { title: "Courses & Fees — AS Classes Jagatpura, Jaipur" },
+      {
+        name: "description",
+        content:
+          "Explore AS Classes courses and fees for Classes 5–12 in Jagatpura, Jaipur: Mathematics, Physics, Chemistry, Biology, English, and Coding for Kids.",
+      },
+      { property: "og:title", content: "Courses & Fees — AS Classes Jagatpura, Jaipur" },
+      {
+        property: "og:description",
+        content:
+          "Browse Classes 5–12 and JEE/NEET foundation courses in Maths, Physics, Chemistry, Biology, English, and Coding with transparent fees.",
+      },
+      { property: "og:url", content: "https://asclasses.com/courses" },
     ],
+    links: [{ rel: "canonical", href: "https://asclasses.com/courses" }],
   }),
   component: CoursesPage,
 });
@@ -142,6 +154,35 @@ function CoursesPage() {
 
   return (
     <SiteLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "AS Classes Courses",
+            itemListElement: allCourses.map((c, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              item: {
+                "@type": "Course",
+                name: c.title,
+                description: c.description,
+                provider: {
+                  "@type": "EducationalOrganization",
+                  name: "AS Classes",
+                  url: "https://asclasses.com",
+                },
+                offers: {
+                  "@type": "Offer",
+                  price: c.price,
+                  priceCurrency: "INR",
+                },
+              },
+            })),
+          }),
+        }}
+      />
       <section className="container mx-auto px-4 py-16 max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="font-display text-4xl font-bold md:text-5xl">
